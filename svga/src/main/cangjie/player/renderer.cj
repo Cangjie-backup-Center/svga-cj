@@ -1,5 +1,5 @@
-/**
- * Created on 2025/2/5
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package svga.player
 
@@ -80,9 +80,6 @@ public class Renderer {
                         this.handleDynamicImage(dynamicImage.getOrThrow(), bitmapKey)
                     }
                 } catch (e: Exception) {
-                    // var player = AVPlayerClass()
-                    // this.avplayerCache.add(key, player)
-                    // continue
                 }
             }
         }
@@ -335,8 +332,8 @@ public class Renderer {
             ctx.textBaseline(TextBaseline.Middle)
             ctx.font(style: dynamicText.style)
             let textWidth = ctx.measureText(dynamicText.text).width
-            let offsetX = 0.0 //(dynamicText.offset.isSome()) ?
-            let offsetY = 0.0 //(dynamicText.offset !== undefined && dynamicText.offset.y !== undefined) ?
+            let offsetX = 0.0
+            let offsetY = 0.0
             ctx.fillText(
                 dynamicText.text,
                 (Float64(sprite.frames[Int64(this.owner.currentFrame())].layout.width) - textWidth) / 2.0 + offsetX,

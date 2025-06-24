@@ -1,11 +1,9 @@
-/**
- * Created on 2025/1/11
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package svga.utils
 
 import ohos.file_fs.*
-import ohos.component.AlertDialog
-import ohos.component.AlertDialogParamWithConfirm
 import stdx.encoding.base64.*
 internal import std.random.*
 internal import std.time.DateTime
@@ -28,7 +26,7 @@ public class FileManager {
             FileFs.write(file.fd, buf)
             return file.fd
         } catch (err: Exception) {
-            AlertDialog.show(AlertDialogParamWithConfirm('保存沙箱失败' + err.toString()))
+            Hilog.error(0, "ERROR", "Failed to save sandbox ,error ${err.toString()}")
             return -1
         }
         0
@@ -36,7 +34,6 @@ public class FileManager {
 
     public static func saveAndUnzipFile(data: Array<Byte>, p: String): ?String {
         try {
-            // 创建目录
             FileFs.mkdir(p)
             let m: Random = Random(3)
             var filePath = p + '/' + "${DateTime.now().nanosecond}"+" ${m.nextUInt64()}" + '.zip'

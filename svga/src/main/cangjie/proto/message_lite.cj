@@ -6,10 +6,7 @@ package svga.proto
 
 /* abstract class of all the protobuf message. */
 public abstract class MessageLite <: ToString & Hashable {
-
-    //public static func fromJson(str: String): MessageLite {return ""}
     var m_parents = Parents()
-
     private var m_cachedSize = -1
     private var m_cachedHash = -1
     public func markDirty(): Unit {

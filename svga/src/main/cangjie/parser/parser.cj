@@ -1,9 +1,8 @@
-/**
- * Created on 2025/1/16
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package svga.parser
 import svga.proto.*
-//import tpc.UIKit.ResourceStr
 public type Tag = UInt32
 
 public type SuccessFn = (MovieEntity) -> Unit

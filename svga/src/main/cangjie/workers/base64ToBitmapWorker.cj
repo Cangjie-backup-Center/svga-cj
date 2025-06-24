@@ -1,15 +1,13 @@
-/**
- * Created on 2025/1/17
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package svga.workers
 
-//import tpc.ImageKit.image.*
 import ohos.image.*
 import ohos.resource_manager.AppResource
 import ohos.ability.*
 import ohos.base.BusinessException
 import stdx.encoding.base64.*
-//import encoding.base64.*
 
 func workerPort(data: MessageEvents) {
     var src: String = data.src
@@ -20,7 +18,7 @@ func workerPort(data: MessageEvents) {
     try {
         if (types == "img") {
             var buf: Array<UInt8> = fromBase64String(src).getOrThrow()
-            // 1, 创建imageSource
+            // 创建imageSource
             var img = createImageSource(buf)
             var info = img.getImageInfo()
             var pixelMap: ?PixelMap = None

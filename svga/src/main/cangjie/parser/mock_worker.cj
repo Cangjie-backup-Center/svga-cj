@@ -1,5 +1,5 @@
-/**
- * Created on 2025/2/6
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package svga.parser
 
@@ -7,13 +7,10 @@ import svga.proto.*
 import svga.utils.*
 import ohos.resource_manager.*
 import std.collection.HashMap
-//import encoding.base64.*
 import stdx.encoding.base64.*
 import std.io.ByteBuffer
 import ohos.hilog.Hilog
 import ohos.prompt_action.PromptAction
-import ohos.component.AlertDialog
-import ohos.component.AlertDialogParamWithConfirm
 
 public type CbFn = (MockWorkerResponseData) -> Unit
 
@@ -27,7 +24,6 @@ public class MockWorker {
             let buffer: Array<UInt8> = rm.getRawFileContent(url)
             return MockWorker.load_viaProto(buffer)
         } catch (e: Exception) {
-            AlertDialog.show(AlertDialogParamWithConfirm("地址错误请输入完整沙箱路径"))
             Hilog.error(0, "ERROR", "read file error ${e.toString()}")
             None
         }
@@ -74,7 +70,6 @@ func base64ToBitmap(key: String, src: String, types: String, dir: String) {
     try {
         if (types == "image") {
             var buf = fromBase64String(src).getOrThrow()
-            // 1, 创建imageSource
             var img = createImageSource(buf)
             var info = img.getImageInfo()
 

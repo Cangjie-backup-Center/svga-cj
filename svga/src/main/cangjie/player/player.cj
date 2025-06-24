@@ -1,5 +1,5 @@
-/**
- * Created on 2025/1/14
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package svga.player
 
@@ -27,7 +27,6 @@ public class Player {
 
     public init(UIContext: AbilityContext, canvasRenderer: CanvasRenderingContext2D) {
         this._uiContext = UIContext
-        //        this._context = context
         this._context2D = canvasRenderer
         this._sourceManager = SourceManager(UIContext)
         this._renderer = unsafe { zeroValue<Renderer>() }
@@ -167,15 +166,6 @@ public class Player {
     public func uiContext(): ?AbilityContext {
         return this._uiContext
     }
-
-    /**
-     * 上下文 用于进行本地文件操作
-     */
-    //    private var _context: ?Context = None
-    //
-    //    public func context(): ?Context {
-    //        return this._context
-    //    }
 
     /**
      * 循环次数
@@ -548,7 +538,6 @@ public class Player {
 
     private func _doStart(range: ?SvgaRange, reverse: Bool, fromFrame: ?Float64) {
         try {
-            //this._animator = new ValueAnimator(this.uiContext!)
             this._animator = ValueAnimator(this._uiContext)
             if (let Some(v) <- range) {
                 this._animator?.startValue = max(0.0, Float64(v.location))
@@ -734,11 +723,6 @@ public class Player {
                     scaleY = Float64(targetSize.height) / Float64(imageSize.height)
                     translateX = (Float64(imageSize.width) * scaleX - Float64(imageSize.width)) / 2.0
                     translateY = (Float64(imageSize.height) * scaleY - Float64(imageSize.height)) / 2.0
-//                    this._canvasValue.transformValue.translate(
-//                          TranslateOption(
-//                            x: Float32(translateX),
-//                            y: Float32(translateY)
-//                          ))
                     this._canvasValue.scaleValue = ScaleOptions(
                         x: Float32(scaleX),
                         y: Float32(scaleY),

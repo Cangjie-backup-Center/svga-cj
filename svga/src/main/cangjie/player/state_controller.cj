@@ -1,12 +1,7 @@
-/**
- * Created on 2025/1/9
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package svga.player
-//import tpc.AbilityKit.kit_common.ApplicationStateChangeCallback
-//import tpc.AbilityKit.ability_common.ApplicationContextType
-//import tpc.TelephonyKit.observer.ObserverEventType
-//import ohos.emitter.EventCallback
-//import tpc.UIKit.Observer.TabContentInfo
 import ohos.observer.*
 
 public enum PlayerStatus {
@@ -37,7 +32,6 @@ public class StateController {
             var applicationContext = v.getApplicationContext()
             applicationContext.on(ApplicationContextType.APPLICATION_STATE_CHANGE,this.applicationStateChangeCallback)
         }
-//        this.initfunc()
     }
 
     func release() {
@@ -47,21 +41,8 @@ public class StateController {
         }
     }
 
-//    func initfunc() {
-//        this.ListenAppStateChange()
-//        this.ListenPageStateChange()
-//    }
-
-//    private func ListenAppStateChange() {
-//        var applicationContext=this.owner.uiContext().getOrThrow().getApplicationContext()
-//    }
-//
-//    private func ListenPageStateChange() {
-//        on.(ObserverType.OBSERVER_NAV_DESTINATION_UPDATE,EventCallback1(this))
-//        on.(ObserverType.OBSERVER_ROUTER_PAGE_UPDATE,EventCallback1(this))
-//    }
-
-    func pageUpdateCallback(flag: Bool) {// true 为页面重写显示
+    func pageUpdateCallback(flag: Bool) {
+        // true 为页面重写显示
         match (this.owner.pageUpdateMode()) {
             case pause =>
             // 暂停

@@ -11,6 +11,7 @@ import svga.parser.Parser
 import svga.player.*
 import svga.global.*
 import ohos.ability.*
+import ohos.hilog.*
 
 @Component
 public class SvgaPlayer {
@@ -69,7 +70,7 @@ public class SvgaPlayer {
                         return
                     }
                     if (this.url == "") {
-                        AlertDialog.show(AlertDialogParamWithConfirm("地址错误 请输入完整沙箱路径"))
+                        Hilog.error(0, "ERROR", "Address error, please enter the complete sandbox path")
                         return
                     }
                     this.playAnim()

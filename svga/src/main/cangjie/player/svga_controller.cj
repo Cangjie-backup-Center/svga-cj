@@ -1,5 +1,5 @@
-/**
- * Created on 2025/1/9
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package svga.player
 
@@ -28,7 +28,6 @@ public struct SvgaPlayerProps {
     }
 }
 
-//@Observed
 public class CanvasSizeAndTrans {
     public var width: Length = 100.percent
     public var height: Length = 100.percent

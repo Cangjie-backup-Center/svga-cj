@@ -1,5 +1,5 @@
-/**
- * Created on 2025/1/11
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package svga.utils
 
@@ -30,7 +30,7 @@ public func Inflate(src: Array<Byte>): Future<MovieEntity> {
             try {
                 var result = InflateV1(src)
             } catch (e: Exception) {
-                AlertDialog.show(AlertDialogParamWithConfirm('1.x版本解析失败' + e.toString()))
+                Hilog.error(0, "ERROR", "1.x版本解析失败,error ${e.toString()}")
             }
             let res = MovieEntity()
             res.unpack(src.toArray())
@@ -97,7 +97,7 @@ func InflateV1(src: Array<Byte>): Unit {
         str = str[0..(movieStartIndex - '"movie":'.size)] +
             "\"params\":{\"viewBoxWidth\":${viewBoxWidth},\"viewBoxHeight\":${viewBoxHeight}" + str[movieEndIndex..] // 追加剩余部分
 
-        // 如果是videoSize 则
+        // 如果是videoSize
         if (str.contains('videoSize')) {
             //查找并提取 width、height、FPS 和 frames 的值
             var width: Int64 = 0
@@ -144,9 +144,6 @@ func InflateV1(src: Array<Byte>): Unit {
 
             // 删除 "images" 字段，获取键值对
             imagesString = imagesString.replace('"images":', '')
-            // 输出提取的 images 内容
-            // 如果需要将其转换为对象，可以再解析一次
-            //   imageObj = JSON.parse(imagesString) as Record<string, string>;
         }
         var imgMap: HashMap<String, PixelMap> = HashMap<String, PixelMap>()
 

@@ -1,12 +1,9 @@
-/**
- * Created on 2025/1/23
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package svga.audio
 
 import kit.MediaKit.*
-//import ohos.multimedia_media.*
-//import tpc.UIKit.component_utils.*
-//import tpc.BasicServicesKit.*
 import std.collection.*
 import ohos.base.BusinessException
 import std.random.*
@@ -43,9 +40,6 @@ class StateChangeCallback <: OnAVPlayerStateChangeHandle {
     public open func invoke(state: AVPlayerState, reason: StateChangeReason): Unit {
         match (state) {
             case idle =>
-                //                if(src.dataSrc){
-                //                src.player!.dataSrc=this.dataSrc
-                //                }
                 ()
             case initialized => src.player?.prepare()
             case prepared =>
