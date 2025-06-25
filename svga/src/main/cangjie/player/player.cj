@@ -364,7 +364,6 @@ public class Player {
             1.0
         }
         //parseInt用于将给定字符串转化为指定进制的整数。
-        //    let frame = parseInt((percentage * (this._videoItem?.params?.frames || 1)).toString());
         var frame: Float64 = (Float64(percentage) * src)
         if (frame >= src && frame > 0.0) {
             frame = src - 1.0
