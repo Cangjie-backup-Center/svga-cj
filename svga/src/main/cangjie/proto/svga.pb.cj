@@ -1,10 +1,7 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
- */
-
 package svga.proto
 
 import std.collection.*
+import protobuf.*
 
 public class MovieParams <: MessageLite & TypedMessage<MovieParams> {
     private var p_viewBoxWidth: Float32
@@ -22,6 +19,14 @@ public class MovieParams <: MessageLite & TypedMessage<MovieParams> {
         this.p_viewBoxHeight = viewBoxHeight
         this.p_fps = fps
         this.p_frames = frames
+        m_init()
+    }
+
+    public init(src: MovieParams__Builder) {
+        this.p_viewBoxWidth = src.viewBoxWidth
+        this.p_viewBoxHeight = src.viewBoxHeight
+        this.p_fps = src.fps
+        this.p_frames = src.frames
         m_init()
     }
 
@@ -109,6 +114,14 @@ public class MovieParams <: MessageLite & TypedMessage<MovieParams> {
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (p_viewBoxWidth != .0) { out.append(13); out.packFixed(p_viewBoxWidth) }
+        if (p_viewBoxHeight != .0) { out.append(21); out.packFixed(p_viewBoxHeight) }
+        if (p_fps != 0) { out.append(24); out.packVarint(p_fps) }
+        if (p_frames != 0) { out.append(32); out.packVarint(p_frames) }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (p_viewBoxWidth != .0) { _x.append("viewBoxWidth", p_viewBoxWidth) }
@@ -118,11 +131,29 @@ public class MovieParams <: MessageLite & TypedMessage<MovieParams> {
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { MovieParams() }
+    public static func newBuilder() { MovieParams__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = MovieParams(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = MovieParams(); _x.unpack(src); _x }
+}
+
+public class MovieParams__Builder {
+    public var viewBoxWidth: Float32 = Float32(.0)
+    public func setViewBoxWidth(viewBoxWidth: Float32) { this.viewBoxWidth = viewBoxWidth; return this }
+
+    public var viewBoxHeight: Float32 = Float32(.0)
+    public func setViewBoxHeight(viewBoxHeight: Float32) { this.viewBoxHeight = viewBoxHeight; return this }
+
+    public var fps: Int32 = Int32(0)
+    public func setFps(fps: Int32) { this.fps = fps; return this }
+
+    public var frames: Int32 = Int32(0)
+    public func setFrames(frames: Int32) { this.frames = frames; return this }
+
+    public func build() { MovieParams(this) }
 }
 
 public class SpriteEntity <: MessageLite & TypedMessage<SpriteEntity> {
@@ -138,6 +169,13 @@ public class SpriteEntity <: MessageLite & TypedMessage<SpriteEntity> {
         this.p_imageKey = imageKey
         this.frames = RepeatedMessage<FrameEntity>(frames)
         this.p_matteKey = matteKey
+        m_init()
+    }
+
+    public init(src: SpriteEntity__Builder) {
+        this.p_imageKey = src.imageKey
+        this.frames = RepeatedMessage<FrameEntity>(src.frames)
+        this.p_matteKey = src.matteKey
         m_init()
     }
 
@@ -215,6 +253,13 @@ public class SpriteEntity <: MessageLite & TypedMessage<SpriteEntity> {
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (!p_imageKey.isEmpty()) { out.append(10); out.packBin(p_imageKey) }
+        if (!frames.isEmpty()) { for (_i in frames) { out.append(18); out.packVarint(_i.size); _i.pack(out) } }
+        if (!p_matteKey.isEmpty()) { out.append(26); out.packBin(p_matteKey) }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (!p_imageKey.isEmpty()) { _x.append("imageKey", p_imageKey) }
@@ -223,11 +268,26 @@ public class SpriteEntity <: MessageLite & TypedMessage<SpriteEntity> {
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { SpriteEntity() }
+    public static func newBuilder() { SpriteEntity__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = SpriteEntity(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = SpriteEntity(); _x.unpack(src); _x }
+}
+
+public class SpriteEntity__Builder {
+    public var imageKey: String = ""
+    public func setImageKey(imageKey: String) { this.imageKey = imageKey; return this }
+
+    public var frames: Array<FrameEntity> = []
+    public func setFrames(frames: Array<FrameEntity>) { this.frames = frames; return this }
+
+    public var matteKey: String = ""
+    public func setMatteKey(matteKey: String) { this.matteKey = matteKey; return this }
+
+    public func build() { SpriteEntity(this) }
 }
 
 public class AudioEntity <: MessageLite & TypedMessage<AudioEntity> {
@@ -249,6 +309,15 @@ public class AudioEntity <: MessageLite & TypedMessage<AudioEntity> {
         this.p_endFrame = endFrame
         this.p_startTime = startTime
         this.p_totalTime = totalTime
+        m_init()
+    }
+
+    public init(src: AudioEntity__Builder) {
+        this.p_audioKey = src.audioKey
+        this.p_startFrame = src.startFrame
+        this.p_endFrame = src.endFrame
+        this.p_startTime = src.startTime
+        this.p_totalTime = src.totalTime
         m_init()
     }
 
@@ -344,6 +413,15 @@ public class AudioEntity <: MessageLite & TypedMessage<AudioEntity> {
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (!p_audioKey.isEmpty()) { out.append(10); out.packBin(p_audioKey) }
+        if (p_startFrame != 0) { out.append(16); out.packVarint(p_startFrame) }
+        if (p_endFrame != 0) { out.append(24); out.packVarint(p_endFrame) }
+        if (p_startTime != 0) { out.append(32); out.packVarint(p_startTime) }
+        if (p_totalTime != 0) { out.append(40); out.packVarint(p_totalTime) }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (!p_audioKey.isEmpty()) { _x.append("audioKey", p_audioKey) }
@@ -354,11 +432,32 @@ public class AudioEntity <: MessageLite & TypedMessage<AudioEntity> {
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { AudioEntity() }
+    public static func newBuilder() { AudioEntity__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = AudioEntity(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = AudioEntity(); _x.unpack(src); _x }
+}
+
+public class AudioEntity__Builder {
+    public var audioKey: String = ""
+    public func setAudioKey(audioKey: String) { this.audioKey = audioKey; return this }
+
+    public var startFrame: Int32 = Int32(0)
+    public func setStartFrame(startFrame: Int32) { this.startFrame = startFrame; return this }
+
+    public var endFrame: Int32 = Int32(0)
+    public func setEndFrame(endFrame: Int32) { this.endFrame = endFrame; return this }
+
+    public var startTime: Int32 = Int32(0)
+    public func setStartTime(startTime: Int32) { this.startTime = startTime; return this }
+
+    public var totalTime: Int32 = Int32(0)
+    public func setTotalTime(totalTime: Int32) { this.totalTime = totalTime; return this }
+
+    public func build() { AudioEntity(this) }
 }
 
 public class Layout <: MessageLite & TypedMessage<Layout> {
@@ -377,6 +476,14 @@ public class Layout <: MessageLite & TypedMessage<Layout> {
         this.p_y = y
         this.p_width = width
         this.p_height = height
+        m_init()
+    }
+
+    public init(src: Layout__Builder) {
+        this.p_x = src.x
+        this.p_y = src.y
+        this.p_width = src.width
+        this.p_height = src.height
         m_init()
     }
 
@@ -463,6 +570,14 @@ public class Layout <: MessageLite & TypedMessage<Layout> {
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (p_x != .0) { out.append(13); out.packFixed(p_x) }
+        if (p_y != .0) { out.append(21); out.packFixed(p_y) }
+        if (p_width != .0) { out.append(29); out.packFixed(p_width) }
+        if (p_height != .0) { out.append(37); out.packFixed(p_height) }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (p_x != .0) { _x.append("x", p_x) }
@@ -472,11 +587,29 @@ public class Layout <: MessageLite & TypedMessage<Layout> {
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { Layout() }
+    public static func newBuilder() { Layout__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = Layout(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = Layout(); _x.unpack(src); _x }
+}
+
+public class Layout__Builder {
+    public var x: Float32 = Float32(.0)
+    public func setX(x: Float32) { this.x = x; return this }
+
+    public var y: Float32 = Float32(.0)
+    public func setY(y: Float32) { this.y = y; return this }
+
+    public var width: Float32 = Float32(.0)
+    public func setWidth(width: Float32) { this.width = width; return this }
+
+    public var height: Float32 = Float32(.0)
+    public func setHeight(height: Float32) { this.height = height; return this }
+
+    public func build() { Layout(this) }
 }
 
 public class Transform <: MessageLite & TypedMessage<Transform> {
@@ -501,6 +634,16 @@ public class Transform <: MessageLite & TypedMessage<Transform> {
         this.p_d = d
         this.p_tx = tx
         this.p_ty = ty
+        m_init()
+    }
+
+    public init(src: Transform__Builder) {
+        this.p_a = src.a
+        this.p_b = src.b
+        this.p_c = src.c
+        this.p_d = src.d
+        this.p_tx = src.tx
+        this.p_ty = src.ty
         m_init()
     }
 
@@ -603,6 +746,16 @@ public class Transform <: MessageLite & TypedMessage<Transform> {
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (p_a != .0) { out.append(13); out.packFixed(p_a) }
+        if (p_b != .0) { out.append(21); out.packFixed(p_b) }
+        if (p_c != .0) { out.append(29); out.packFixed(p_c) }
+        if (p_d != .0) { out.append(37); out.packFixed(p_d) }
+        if (p_tx != .0) { out.append(45); out.packFixed(p_tx) }
+        if (p_ty != .0) { out.append(53); out.packFixed(p_ty) }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (p_a != .0) { _x.append("a", p_a) }
@@ -614,11 +767,35 @@ public class Transform <: MessageLite & TypedMessage<Transform> {
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { Transform() }
+    public static func newBuilder() { Transform__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = Transform(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = Transform(); _x.unpack(src); _x }
+}
+
+public class Transform__Builder {
+    public var a: Float32 = Float32(.0)
+    public func setA(a: Float32) { this.a = a; return this }
+
+    public var b: Float32 = Float32(.0)
+    public func setB(b: Float32) { this.b = b; return this }
+
+    public var c: Float32 = Float32(.0)
+    public func setC(c: Float32) { this.c = c; return this }
+
+    public var d: Float32 = Float32(.0)
+    public func setD(d: Float32) { this.d = d; return this }
+
+    public var tx: Float32 = Float32(.0)
+    public func setTx(tx: Float32) { this.tx = tx; return this }
+
+    public var ty: Float32 = Float32(.0)
+    public func setTy(ty: Float32) { this.ty = ty; return this }
+
+    public func build() { Transform(this) }
 }
 
 public class ShapeEntity_ShapeArgs <: MessageLite & TypedMessage<ShapeEntity_ShapeArgs> {
@@ -628,6 +805,11 @@ public class ShapeEntity_ShapeArgs <: MessageLite & TypedMessage<ShapeEntity_Sha
         d!: String = ""
     ) {
         this.p_d = d
+        m_init()
+    }
+
+    public init(src: ShapeEntity_ShapeArgs__Builder) {
+        this.p_d = src.d
         m_init()
     }
 
@@ -689,17 +871,31 @@ public class ShapeEntity_ShapeArgs <: MessageLite & TypedMessage<ShapeEntity_Sha
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (!p_d.isEmpty()) { out.append(10); out.packBin(p_d) }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (!p_d.isEmpty()) { _x.append("d", p_d) }
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { ShapeEntity_ShapeArgs() }
+    public static func newBuilder() { ShapeEntity_ShapeArgs__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = ShapeEntity_ShapeArgs(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = ShapeEntity_ShapeArgs(); _x.unpack(src); _x }
+}
+
+public class ShapeEntity_ShapeArgs__Builder {
+    public var d: String = ""
+    public func setD(d: String) { this.d = d; return this }
+
+    public func build() { ShapeEntity_ShapeArgs(this) }
 }
 
 public class ShapeEntity_RectArgs <: MessageLite & TypedMessage<ShapeEntity_RectArgs> {
@@ -721,6 +917,15 @@ public class ShapeEntity_RectArgs <: MessageLite & TypedMessage<ShapeEntity_Rect
         this.p_width = width
         this.p_height = height
         this.p_cornerRadius = cornerRadius
+        m_init()
+    }
+
+    public init(src: ShapeEntity_RectArgs__Builder) {
+        this.p_x = src.x
+        this.p_y = src.y
+        this.p_width = src.width
+        this.p_height = src.height
+        this.p_cornerRadius = src.cornerRadius
         m_init()
     }
 
@@ -815,6 +1020,15 @@ public class ShapeEntity_RectArgs <: MessageLite & TypedMessage<ShapeEntity_Rect
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (p_x != .0) { out.append(13); out.packFixed(p_x) }
+        if (p_y != .0) { out.append(21); out.packFixed(p_y) }
+        if (p_width != .0) { out.append(29); out.packFixed(p_width) }
+        if (p_height != .0) { out.append(37); out.packFixed(p_height) }
+        if (p_cornerRadius != .0) { out.append(45); out.packFixed(p_cornerRadius) }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (p_x != .0) { _x.append("x", p_x) }
@@ -825,11 +1039,32 @@ public class ShapeEntity_RectArgs <: MessageLite & TypedMessage<ShapeEntity_Rect
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { ShapeEntity_RectArgs() }
+    public static func newBuilder() { ShapeEntity_RectArgs__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = ShapeEntity_RectArgs(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = ShapeEntity_RectArgs(); _x.unpack(src); _x }
+}
+
+public class ShapeEntity_RectArgs__Builder {
+    public var x: Float32 = Float32(.0)
+    public func setX(x: Float32) { this.x = x; return this }
+
+    public var y: Float32 = Float32(.0)
+    public func setY(y: Float32) { this.y = y; return this }
+
+    public var width: Float32 = Float32(.0)
+    public func setWidth(width: Float32) { this.width = width; return this }
+
+    public var height: Float32 = Float32(.0)
+    public func setHeight(height: Float32) { this.height = height; return this }
+
+    public var cornerRadius: Float32 = Float32(.0)
+    public func setCornerRadius(cornerRadius: Float32) { this.cornerRadius = cornerRadius; return this }
+
+    public func build() { ShapeEntity_RectArgs(this) }
 }
 
 public class ShapeEntity_EllipseArgs <: MessageLite & TypedMessage<ShapeEntity_EllipseArgs> {
@@ -848,6 +1083,14 @@ public class ShapeEntity_EllipseArgs <: MessageLite & TypedMessage<ShapeEntity_E
         this.p_y = y
         this.p_radiusX = radiusX
         this.p_radiusY = radiusY
+        m_init()
+    }
+
+    public init(src: ShapeEntity_EllipseArgs__Builder) {
+        this.p_x = src.x
+        this.p_y = src.y
+        this.p_radiusX = src.radiusX
+        this.p_radiusY = src.radiusY
         m_init()
     }
 
@@ -934,6 +1177,14 @@ public class ShapeEntity_EllipseArgs <: MessageLite & TypedMessage<ShapeEntity_E
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (p_x != .0) { out.append(13); out.packFixed(p_x) }
+        if (p_y != .0) { out.append(21); out.packFixed(p_y) }
+        if (p_radiusX != .0) { out.append(29); out.packFixed(p_radiusX) }
+        if (p_radiusY != .0) { out.append(37); out.packFixed(p_radiusY) }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (p_x != .0) { _x.append("x", p_x) }
@@ -943,11 +1194,29 @@ public class ShapeEntity_EllipseArgs <: MessageLite & TypedMessage<ShapeEntity_E
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { ShapeEntity_EllipseArgs() }
+    public static func newBuilder() { ShapeEntity_EllipseArgs__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = ShapeEntity_EllipseArgs(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = ShapeEntity_EllipseArgs(); _x.unpack(src); _x }
+}
+
+public class ShapeEntity_EllipseArgs__Builder {
+    public var x: Float32 = Float32(.0)
+    public func setX(x: Float32) { this.x = x; return this }
+
+    public var y: Float32 = Float32(.0)
+    public func setY(y: Float32) { this.y = y; return this }
+
+    public var radiusX: Float32 = Float32(.0)
+    public func setRadiusX(radiusX: Float32) { this.radiusX = radiusX; return this }
+
+    public var radiusY: Float32 = Float32(.0)
+    public func setRadiusY(radiusY: Float32) { this.radiusY = radiusY; return this }
+
+    public func build() { ShapeEntity_EllipseArgs(this) }
 }
 
 public class ShapeEntity_ShapeStyle_RGBAColor <: MessageLite & TypedMessage<ShapeEntity_ShapeStyle_RGBAColor> {
@@ -966,6 +1235,14 @@ public class ShapeEntity_ShapeStyle_RGBAColor <: MessageLite & TypedMessage<Shap
         this.p_g = g
         this.p_b = b
         this.p_a = a
+        m_init()
+    }
+
+    public init(src: ShapeEntity_ShapeStyle_RGBAColor__Builder) {
+        this.p_r = src.r
+        this.p_g = src.g
+        this.p_b = src.b
+        this.p_a = src.a
         m_init()
     }
 
@@ -1052,6 +1329,14 @@ public class ShapeEntity_ShapeStyle_RGBAColor <: MessageLite & TypedMessage<Shap
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (p_r != .0) { out.append(13); out.packFixed(p_r) }
+        if (p_g != .0) { out.append(21); out.packFixed(p_g) }
+        if (p_b != .0) { out.append(29); out.packFixed(p_b) }
+        if (p_a != .0) { out.append(37); out.packFixed(p_a) }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (p_r != .0) { _x.append("r", p_r) }
@@ -1061,11 +1346,29 @@ public class ShapeEntity_ShapeStyle_RGBAColor <: MessageLite & TypedMessage<Shap
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { ShapeEntity_ShapeStyle_RGBAColor() }
+    public static func newBuilder() { ShapeEntity_ShapeStyle_RGBAColor__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = ShapeEntity_ShapeStyle_RGBAColor(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = ShapeEntity_ShapeStyle_RGBAColor(); _x.unpack(src); _x }
+}
+
+public class ShapeEntity_ShapeStyle_RGBAColor__Builder {
+    public var r: Float32 = Float32(.0)
+    public func setR(r: Float32) { this.r = r; return this }
+
+    public var g: Float32 = Float32(.0)
+    public func setG(g: Float32) { this.g = g; return this }
+
+    public var b: Float32 = Float32(.0)
+    public func setB(b: Float32) { this.b = b; return this }
+
+    public var a: Float32 = Float32(.0)
+    public func setA(a: Float32) { this.a = a; return this }
+
+    public func build() { ShapeEntity_ShapeStyle_RGBAColor(this) }
 }
 
 public enum ShapeEntity_ShapeStyle_LineCap <: Enum<ShapeEntity_ShapeStyle_LineCap> {
@@ -1204,6 +1507,19 @@ public class ShapeEntity_ShapeStyle <: MessageLite & TypedMessage<ShapeEntity_Sh
         m_init()
     }
 
+    public init(src: ShapeEntity_ShapeStyle__Builder) {
+        this.p_fill = PbMessage(src.fill)
+        this.p_stroke = PbMessage(src.stroke)
+        this.p_strokeWidth = src.strokeWidth
+        this.p_lineCap = src.lineCap
+        this.p_lineJoin = src.lineJoin
+        this.p_miterLimit = src.miterLimit
+        this.p_lineDashI = src.lineDashI
+        this.p_lineDashII = src.lineDashII
+        this.p_lineDashIII = src.lineDashIII
+        m_init()
+    }
+
     private func m_init() {
         if (let Some(_v) <- p_fill.data) { m_init(_v) }
         if (let Some(_v) <- p_stroke.data) { m_init(_v) }
@@ -1332,6 +1648,19 @@ public class ShapeEntity_ShapeStyle <: MessageLite & TypedMessage<ShapeEntity_Sh
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (let Some(_v) <- p_fill.nonEmptyData()) { out.append(10); out.packVarint(_v.size); _v.pack(out) }
+        if (let Some(_v) <- p_stroke.nonEmptyData()) { out.append(18); out.packVarint(_v.size); _v.pack(out) }
+        if (p_strokeWidth != .0) { out.append(29); out.packFixed(p_strokeWidth) }
+        if (!p_lineCap.isEmpty()) { out.append(32); out.packVarint(p_lineCap) }
+        if (!p_lineJoin.isEmpty()) { out.append(40); out.packVarint(p_lineJoin) }
+        if (p_miterLimit != .0) { out.append(53); out.packFixed(p_miterLimit) }
+        if (p_lineDashI != .0) { out.append(61); out.packFixed(p_lineDashI) }
+        if (p_lineDashII != .0) { out.append(69); out.packFixed(p_lineDashII) }
+        if (p_lineDashIII != .0) { out.append(77); out.packFixed(p_lineDashIII) }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (let Some(_v) <- p_fill.nonEmptyData()) { _x.append("fill", _v) }
@@ -1346,11 +1675,44 @@ public class ShapeEntity_ShapeStyle <: MessageLite & TypedMessage<ShapeEntity_Sh
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { ShapeEntity_ShapeStyle() }
+    public static func newBuilder() { ShapeEntity_ShapeStyle__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = ShapeEntity_ShapeStyle(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = ShapeEntity_ShapeStyle(); _x.unpack(src); _x }
+}
+
+public class ShapeEntity_ShapeStyle__Builder {
+    public var fill: ?ShapeEntity_ShapeStyle_RGBAColor = None
+    public func setFill(fill: ShapeEntity_ShapeStyle_RGBAColor) { this.fill = fill; return this }
+
+    public var stroke: ?ShapeEntity_ShapeStyle_RGBAColor = None
+    public func setStroke(stroke: ShapeEntity_ShapeStyle_RGBAColor) { this.stroke = stroke; return this }
+
+    public var strokeWidth: Float32 = Float32(.0)
+    public func setStrokeWidth(strokeWidth: Float32) { this.strokeWidth = strokeWidth; return this }
+
+    public var lineCap: ShapeEntity_ShapeStyle_LineCap = ShapeEntity_ShapeStyle_LineCap.empty()
+    public func setLineCap(lineCap: ShapeEntity_ShapeStyle_LineCap) { this.lineCap = lineCap; return this }
+
+    public var lineJoin: ShapeEntity_ShapeStyle_LineJoin = ShapeEntity_ShapeStyle_LineJoin.empty()
+    public func setLineJoin(lineJoin: ShapeEntity_ShapeStyle_LineJoin) { this.lineJoin = lineJoin; return this }
+
+    public var miterLimit: Float32 = Float32(.0)
+    public func setMiterLimit(miterLimit: Float32) { this.miterLimit = miterLimit; return this }
+
+    public var lineDashI: Float32 = Float32(.0)
+    public func setLineDashI(lineDashI: Float32) { this.lineDashI = lineDashI; return this }
+
+    public var lineDashII: Float32 = Float32(.0)
+    public func setLineDashII(lineDashII: Float32) { this.lineDashII = lineDashII; return this }
+
+    public var lineDashIII: Float32 = Float32(.0)
+    public func setLineDashIII(lineDashIII: Float32) { this.lineDashIII = lineDashIII; return this }
+
+    public func build() { ShapeEntity_ShapeStyle(this) }
 }
 
 public enum ShapeEntity_ShapeType <: Enum<ShapeEntity_ShapeType> {
@@ -1428,6 +1790,14 @@ public class ShapeEntity <: MessageLite & TypedMessage<ShapeEntity> {
         m_init()
     }
 
+    public init(src: ShapeEntity__Builder) {
+        this.p_type = src.type_
+        this.p_styles = PbMessage(src.styles)
+        this.p_transform = PbMessage(src.transform)
+        this.p_args = src.args
+        m_init()
+    }
+
     private func m_init() {
         if (let Some(_v) <- p_styles.data) { m_init(_v) }
         if (let Some(_v) <- p_transform.data) { m_init(_v) }
@@ -1443,14 +1813,14 @@ public class ShapeEntity <: MessageLite & TypedMessage<ShapeEntity> {
 
     public mut prop args: ShapeEntity_Oneof_Args { get() { p_args } set(_v) { m_assign(p_args, _v); p_args = _v; markDirty() } }
 
-    public prop hasShape: Bool { get() { match(p_args) { case Shape(_) => true case _ => false } } }
-    public mut prop shape: ShapeEntity_ShapeArgs { get() { match (p_args) { case Shape(_v) => _v case _ => throw UnexpectedOneofException() } } set(_v) { m_assign(p_args, _v); p_args = ShapeEntity_Oneof_Args.Shape(_v); markDirty() } }
+    public prop hasShape: Bool { get() { match(p_args) { case SHAPE(_) => true case _ => false } } }
+    public mut prop shape: ShapeEntity_ShapeArgs { get() { match (p_args) { case SHAPE(_v) => _v case _ => throw UnexpectedOneofException() } } set(_v) { m_assign(p_args, _v); p_args = ShapeEntity_Oneof_Args.SHAPE(_v); markDirty() } }
 
-    public prop hasRect: Bool { get() { match(p_args) { case Rect(_) => true case _ => false } } }
-    public mut prop rect: ShapeEntity_RectArgs { get() { match (p_args) { case Rect(_v) => _v case _ => throw UnexpectedOneofException() } } set(_v) { m_assign(p_args, _v); p_args = ShapeEntity_Oneof_Args.Rect(_v); markDirty() } }
+    public prop hasRect: Bool { get() { match(p_args) { case RECT(_) => true case _ => false } } }
+    public mut prop rect: ShapeEntity_RectArgs { get() { match (p_args) { case RECT(_v) => _v case _ => throw UnexpectedOneofException() } } set(_v) { m_assign(p_args, _v); p_args = ShapeEntity_Oneof_Args.RECT(_v); markDirty() } }
 
-    public prop hasEllipse: Bool { get() { match(p_args) { case Ellipse(_) => true case _ => false } } }
-    public mut prop ellipse: ShapeEntity_EllipseArgs { get() { match (p_args) { case Ellipse(_v) => _v case _ => throw UnexpectedOneofException() } } set(_v) { m_assign(p_args, _v); p_args = ShapeEntity_Oneof_Args.Ellipse(_v); markDirty() } }
+    public prop hasEllipse: Bool { get() { match(p_args) { case ELLIPSE(_) => true case _ => false } } }
+    public mut prop ellipse: ShapeEntity_EllipseArgs { get() { match (p_args) { case ELLIPSE(_v) => _v case _ => throw UnexpectedOneofException() } } set(_v) { m_assign(p_args, _v); p_args = ShapeEntity_Oneof_Args.ELLIPSE(_v); markDirty() } }
 
     protected func m_size(): Int64 {
         var _x = 0
@@ -1458,9 +1828,9 @@ public class ShapeEntity <: MessageLite & TypedMessage<ShapeEntity> {
         if (let Some(_v) <- p_styles.nonEmptyData()) { _x += 1 + binSize(_v) }
         if (let Some(_v) <- p_transform.nonEmptyData()) { _x += 1 + binSize(_v) }
         match (p_args) {
-            case Shape(_v) => _x += 1 + binSize(_v)
-            case Rect(_v) => _x += 1 + binSize(_v)
-            case Ellipse(_v) => _x += 1 + binSize(_v)
+            case SHAPE(_v) => _x += 1 + binSize(_v)
+            case RECT(_v) => _x += 1 + binSize(_v)
+            case ELLIPSE(_v) => _x += 1 + binSize(_v)
             case _ => ()
         }
         return _x
@@ -1522,13 +1892,26 @@ public class ShapeEntity <: MessageLite & TypedMessage<ShapeEntity> {
                 case 1 => p_type = ShapeEntity_ShapeType.parse(src.parseInt32())
                 case 10 => p_styles.getOrDefault(this).unpack(subReader(src))
                 case 11 => p_transform.getOrDefault(this).unpack(subReader(src))
-                case 2 => args = ShapeEntity_Oneof_Args.Shape(ShapeEntity_ShapeArgs.fromBytes(subReader(src)))
-                case 3 => args = ShapeEntity_Oneof_Args.Rect(ShapeEntity_RectArgs.fromBytes(subReader(src)))
-                case 4 => args = ShapeEntity_Oneof_Args.Ellipse(ShapeEntity_EllipseArgs.fromBytes(subReader(src)))
+                case 2 => args = ShapeEntity_Oneof_Args.SHAPE(ShapeEntity_ShapeArgs.fromBytes(subReader(src)))
+                case 3 => args = ShapeEntity_Oneof_Args.RECT(ShapeEntity_RectArgs.fromBytes(subReader(src)))
+                case 4 => args = ShapeEntity_Oneof_Args.ELLIPSE(ShapeEntity_EllipseArgs.fromBytes(subReader(src)))
                 case _ => m_unknown(src, _x)
             }
         }
         markDirty()
+    }
+
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (!p_type.isEmpty()) { out.append(8); out.packVarint(p_type) }
+        if (let Some(_v) <- p_styles.nonEmptyData()) { out.append(82); out.packVarint(_v.size); _v.pack(out) }
+        if (let Some(_v) <- p_transform.nonEmptyData()) { out.append(90); out.packVarint(_v.size); _v.pack(out) }
+        match (p_args) {
+            case SHAPE(_v) => out.append(18); out.packVarint(_v.size); _v.pack(out)
+            case RECT(_v) => out.append(26); out.packVarint(_v.size); _v.pack(out)
+            case ELLIPSE(_v) => out.append(34); out.packVarint(_v.size); _v.pack(out)
+            case _ => ()
+        }
+        m_unknown(out)
     }
 
     public func toString(): String {
@@ -1540,30 +1923,48 @@ public class ShapeEntity <: MessageLite & TypedMessage<ShapeEntity> {
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { ShapeEntity() }
+    public static func newBuilder() { ShapeEntity__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = ShapeEntity(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = ShapeEntity(); _x.unpack(src); _x }
 }
 
+public class ShapeEntity__Builder {
+    public var type_: ShapeEntity_ShapeType = ShapeEntity_ShapeType.empty()
+    public func setType(type_: ShapeEntity_ShapeType) { this.type_ = type_; return this }
+
+    public var styles: ?ShapeEntity_ShapeStyle = None
+    public func setStyles(styles: ShapeEntity_ShapeStyle) { this.styles = styles; return this }
+
+    public var transform: ?Transform = None
+    public func setTransform(transform: Transform) { this.transform = transform; return this }
+
+    public var args = ShapeEntity_Oneof_Args.None
+    public func setArgs(args: ShapeEntity_Oneof_Args) { this.args = args; return this }
+
+    public func build() { ShapeEntity(this) }
+}
+
 public enum ShapeEntity_Oneof_Args <: OneofGroup & Equatable<ShapeEntity_Oneof_Args> {
-    Shape(ShapeEntity_ShapeArgs) | Rect(ShapeEntity_RectArgs) | Ellipse(ShapeEntity_EllipseArgs) | None
+    SHAPE(ShapeEntity_ShapeArgs) | RECT(ShapeEntity_RectArgs) | ELLIPSE(ShapeEntity_EllipseArgs) | None
 
     public func clone(): ShapeEntity_Oneof_Args {
         match (this) {
-            case Shape(v) => ShapeEntity_Oneof_Args.Shape(v.clone())
-            case Rect(v) => ShapeEntity_Oneof_Args.Rect(v.clone())
-            case Ellipse(v) => ShapeEntity_Oneof_Args.Ellipse(v.clone())
+            case SHAPE(v) => ShapeEntity_Oneof_Args.SHAPE(v.clone())
+            case RECT(v) => ShapeEntity_Oneof_Args.RECT(v.clone())
+            case ELLIPSE(v) => ShapeEntity_Oneof_Args.ELLIPSE(v.clone())
             case _ => this
         }
     }
 
     public func mutableData(): ?MessageLite {
         match (this) {
-            case Shape(v) => v
-            case Rect(v) => v
-            case Ellipse(v) => v
+            case SHAPE(v) => v
+            case RECT(v) => v
+            case ELLIPSE(v) => v
             case _ => Option<MessageLite>.None
         }
     }
@@ -1578,9 +1979,9 @@ public enum ShapeEntity_Oneof_Args <: OneofGroup & Equatable<ShapeEntity_Oneof_A
     public operator func !=(that: ShapeEntity_Oneof_Args): Bool { !(this == that) }
     public operator func ==(that: ShapeEntity_Oneof_Args): Bool {
         match ((this, that)) {
-            case (Shape(v1), Shape(v2)) => v1 == v2
-            case (Rect(v1), Rect(v2)) => v1 == v2
-            case (Ellipse(v1), Ellipse(v2)) => v1 == v2
+            case (SHAPE(v1), SHAPE(v2)) => v1 == v2
+            case (RECT(v1), RECT(v2)) => v1 == v2
+            case (ELLIPSE(v1), ELLIPSE(v2)) => v1 == v2
             case (None, None) => true
             case _ => false
         }
@@ -1588,27 +1989,27 @@ public enum ShapeEntity_Oneof_Args <: OneofGroup & Equatable<ShapeEntity_Oneof_A
 
     public func toString() {
         match (this) {
-            case Shape(v) => v.toString()
-            case Rect(v) => v.toString()
-            case Ellipse(v) => v.toString()
+            case SHAPE(v) => v.toString()
+            case RECT(v) => v.toString()
+            case ELLIPSE(v) => v.toString()
             case None => ""
         }
     }
 
     public func hashCode(): Int64 {
         match (this) {
-            case Shape(v) => v.hashCode()
-            case Rect(v) => v.hashCode()
-            case Ellipse(v) => v.hashCode()
+            case SHAPE(v) => v.hashCode()
+            case RECT(v) => v.hashCode()
+            case ELLIPSE(v) => v.hashCode()
             case None => 0
         }
     }
 
     public func which() {
         match (this) {
-            case Shape(_) => "shape"
-            case Rect(_) => "rect"
-            case Ellipse(_) => "ellipse"
+            case SHAPE(_) => "shape"
+            case RECT(_) => "rect"
+            case ELLIPSE(_) => "ellipse"
             case None => ""
         }
     }
@@ -1619,7 +2020,7 @@ public class FrameEntity <: MessageLite & TypedMessage<FrameEntity> {
     private var p_layout: PbMessage<Layout>
     private var p_transform: PbMessage<Transform>
     private var p_clipPath: String
-    public var shapes: RepeatedMessage<ShapeEntity>
+    public let shapes: RepeatedMessage<ShapeEntity>
 
     public init(
         alpha!: Float32 = Float32(.0),
@@ -1633,6 +2034,15 @@ public class FrameEntity <: MessageLite & TypedMessage<FrameEntity> {
         this.p_transform = PbMessage<Transform>(transform)
         this.p_clipPath = clipPath
         this.shapes = RepeatedMessage<ShapeEntity>(shapes)
+        m_init()
+    }
+
+    public init(src: FrameEntity__Builder) {
+        this.p_alpha = src.alpha
+        this.p_layout = PbMessage(src.layout)
+        this.p_transform = PbMessage(src.transform)
+        this.p_clipPath = src.clipPath
+        this.shapes = RepeatedMessage<ShapeEntity>(src.shapes)
         m_init()
     }
 
@@ -1729,6 +2139,15 @@ public class FrameEntity <: MessageLite & TypedMessage<FrameEntity> {
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (p_alpha != .0) { out.append(13); out.packFixed(p_alpha) }
+        if (let Some(_v) <- p_layout.nonEmptyData()) { out.append(18); out.packVarint(_v.size); _v.pack(out) }
+        if (let Some(_v) <- p_transform.nonEmptyData()) { out.append(26); out.packVarint(_v.size); _v.pack(out) }
+        if (!p_clipPath.isEmpty()) { out.append(34); out.packBin(p_clipPath) }
+        if (!shapes.isEmpty()) { for (_i in shapes) { out.append(42); out.packVarint(_i.size); _i.pack(out) } }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (p_alpha != .0) { _x.append("alpha", p_alpha) }
@@ -1739,11 +2158,32 @@ public class FrameEntity <: MessageLite & TypedMessage<FrameEntity> {
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { FrameEntity() }
+    public static func newBuilder() { FrameEntity__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = FrameEntity(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = FrameEntity(); _x.unpack(src); _x }
+}
+
+public class FrameEntity__Builder {
+    public var alpha: Float32 = Float32(.0)
+    public func setAlpha(alpha: Float32) { this.alpha = alpha; return this }
+
+    public var layout: ?Layout = None
+    public func setLayout(layout: Layout) { this.layout = layout; return this }
+
+    public var transform: ?Transform = None
+    public func setTransform(transform: Transform) { this.transform = transform; return this }
+
+    public var clipPath: String = ""
+    public func setClipPath(clipPath: String) { this.clipPath = clipPath; return this }
+
+    public var shapes: Array<ShapeEntity> = []
+    public func setShapes(shapes: Array<ShapeEntity>) { this.shapes = shapes; return this }
+
+    public func build() { FrameEntity(this) }
 }
 
 public class MovieEntity <: MessageLite & TypedMessage<MovieEntity> {
@@ -1765,6 +2205,15 @@ public class MovieEntity <: MessageLite & TypedMessage<MovieEntity> {
         this.images = MapField<String, BytesSlice>(images)
         this.sprites = RepeatedMessage<SpriteEntity>(sprites)
         this.audios = RepeatedMessage<AudioEntity>(audios)
+        m_init()
+    }
+
+    public init(src: MovieEntity__Builder) {
+        this.p_version = src.version
+        this.p_params = PbMessage(src.params)
+        this.images = MapField<String, BytesSlice>(src.images)
+        this.sprites = RepeatedMessage<SpriteEntity>(src.sprites)
+        this.audios = RepeatedMessage<AudioEntity>(src.audios)
         m_init()
     }
 
@@ -1822,7 +2271,7 @@ public class MovieEntity <: MessageLite & TypedMessage<MovieEntity> {
     public func mergeFrom(src: MovieEntity): Unit {
         if (!src.p_version.isEmpty()) { p_version = src.p_version }
         if (let Some(_v) <- src.p_params.data) { p_params.getOrDefault(this).mergeFrom(_v) }
-        if (!src.images.isEmpty()) { images.add(all:src.images) }
+        if (!src.images.isEmpty()) { images.putAll(src.images) }
         if (!src.sprites.isEmpty()) { sprites.appendAll(src.sprites) }
         if (!src.audios.isEmpty()) { audios.appendAll(src.audios) }
         if (!src.unknownFields.isEmpty()) { unknownFields.appendAll(src.unknownFields) }
@@ -1858,6 +2307,15 @@ public class MovieEntity <: MessageLite & TypedMessage<MovieEntity> {
         markDirty()
     }
 
+    public func pack<T>(out: T): Unit where T <: BytesWriter {
+        if (!p_version.isEmpty()) { out.append(10); out.packBin(p_version) }
+        if (let Some(_v) <- p_params.nonEmptyData()) { out.append(18); out.packVarint(_v.size); _v.pack(out) }
+        if (!images.isEmpty()) { for ((_k, _v) in images) { out.append(26); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { out.append(10); out.packBin(_k) }; if (!_v.isEmpty()) { out.append(18); out.packBin(_v) } } }
+        if (!sprites.isEmpty()) { for (_i in sprites) { out.append(34); out.packVarint(_i.size); _i.pack(out) } }
+        if (!audios.isEmpty()) { for (_i in audios) { out.append(42); out.packVarint(_i.size); _i.pack(out) } }
+        m_unknown(out)
+    }
+
     public func toString(): String {
         var _x = StructPrinter()
         if (!p_version.isEmpty()) { _x.append("version", p_version) }
@@ -1868,9 +2326,30 @@ public class MovieEntity <: MessageLite & TypedMessage<MovieEntity> {
         return _x.done().toString()
     }
 
+    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
     public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { MovieEntity() }
+    public static func newBuilder() { MovieEntity__Builder() }
     public static func fromBytes(src: Collection<Byte>) { let _x = MovieEntity(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = MovieEntity(); _x.unpack(src); _x }
+}
+
+public class MovieEntity__Builder {
+    public var version: String = ""
+    public func setVersion(version: String) { this.version = version; return this }
+
+    public var params: ?MovieParams = None
+    public func setParams(params: MovieParams) { this.params = params; return this }
+
+    public var images: Array<(String, BytesSlice)> = []
+    public func setImages(images: Array<(String, BytesSlice)>) { this.images = images; return this }
+
+    public var sprites: Array<SpriteEntity> = []
+    public func setSprites(sprites: Array<SpriteEntity>) { this.sprites = sprites; return this }
+
+    public var audios: Array<AudioEntity> = []
+    public func setAudios(audios: Array<AudioEntity>) { this.audios = audios; return this }
+
+    public func build() { MovieEntity(this) }
 }

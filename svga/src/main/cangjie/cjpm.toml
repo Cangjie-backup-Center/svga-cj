@@ -29,6 +29,9 @@
   [dependencies.zlib4cj]
     tag = "cjc_0.53.18"
     git = "https://gitcode.com/Cangjie-TPC/zlib4cj"
+  [dependencies.protobuf]
+    tag = "cjc_0.60.3"
+    git = "https://gitcode.com/Cangjie-TPC/protobuf4cj"
 
 [package]
   cjc-version = "0.48.2"
